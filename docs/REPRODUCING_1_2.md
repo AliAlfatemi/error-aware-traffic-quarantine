@@ -124,3 +124,47 @@ paired hashes and metric arrays. A differing hash can reflect score precision ev
 when all predicted labels agree. See the [original registry](../protocols/README.md)
 for campaign history and the [Study C guide](STUDY_C_REPRODUCIBILITY.md) for the
 configuration constraints of the earlier kernel.
+
+## Rebuilding the figures
+
+Figure 1 is a schematic in the manuscript source. Figures 2–6 are vector PDFs
+generated from the same outputs as the tables. The builder checks the input
+manifests, recomputes paired differences from individual seeds and exports a
+private numerical record and file digests next to the plots. Use an empty
+destination name for each build. The default output directory in the example is
+ignored by Git.
+
+After the computational stages and packet checks, the following commands build
+Figures 2, 3 and 6. The original ablation program produces the state and failure
+trials. If an equivalent retained run is available, set `ablations` to its raw
+directory.
+
+```bash
+python -m experiments.synthetic_ablations --output-dir "$out/ablations"
+ablations="$out/ablations/raw"
+splits=results_additional/public_group_sensitivity/seed_metrics.csv
+python -m revision4.figures "$out" "$splits" "$ablations" \
+  "$out/figures-computational" --only selector queues recovery
+```
+
+Once the retained evidence checks above have produced `history`, omit `--only`
+to build all five quantitative figures. The historical Linux panels require
+those data. The pipeline never substitutes simulated values for measured ones.
+
+```bash
+python -m revision4.figures "$out" "$splits" "$ablations" "$out/figures-all"
+```
+
+| Figure | File | Interpretation |
+|---|---|---|
+| 2 | `selector.pdf` | Pooled prefix rates, capture-day assignment and 30 paired RF split estimates. Each segment in (c) uses one split. |
+| 3 | `queues.pdf` | Mean paired differences relative to labeled sharing. Rates and deadline failures use the 76,522 B allocation. Delays vary FAST space at fixed total bytes. |
+| 4 | `prediction.pdf` | Immediate-routing payload gain, reservation states in 100 ms bins and replay gain in queue-accounted units. Equality belongs to the residual bin category. |
+| 5 | `borrowing.pdf` | All four borrowing-minus-fixed outcomes with common block resampling. The dashed guide has no inferential status. |
+| 6 | `recovery.pdf` | Mean fractions of eligible flows reaching maturity and packet events causing evictions, cumulative completion among post-restoration arrivals by prior status, and absolute FAST rates. |
+
+Intervals in the plots use 10,000 pointwise percentile resamples of the 30
+seed-level observations, with the same seed indices across compared arms.
+The restoration curve keeps incomplete cases in the denominator. Its three
+cohorts exclude flows with no observed packet after restoration. No curve
+infers completion beyond the available follow-up.
