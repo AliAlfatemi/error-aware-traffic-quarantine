@@ -1,5 +1,9 @@
 # Manuscript-to-artifact map
 
+For the fourth revision see the [section-by-section output map](REPRODUCING_1_2.md).
+The table below documents the retained experimental lineage, including historical
+analyses that are outside the current claim set.
+
 This map identifies the code and evidence boundary behind each manuscript
 claim. It is intentionally explicit about what each stage cannot establish.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+
+- Added by-horizon prefix counts, ablations and restart cohorts.
+- Separated service through both paths and added matched queue controls.
+- Added packet-trace checks and sent/received event accounting for longer replay.
+- Preserved the original execution and analysis source fingerprints.
+
 ## 1.1.2 — 2026-09-20
 
 - Added formal protocol and provenance registries so evidence-bound historical

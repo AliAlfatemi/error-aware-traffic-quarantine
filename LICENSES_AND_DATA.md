@@ -35,3 +35,11 @@ The downloader accepts no mirror, verifies the official archive and extracted
 table SHA-256 hashes, requires the exact single archive member, and refuses to
 overwrite a partial or invalid installation. Full provenance and limitations
 are in `data/public/rt_iot2022/PROVENANCE.md`.
+
+## UNSW IoT captures
+
+Use the [provider's original distribution](https://iotanalytics.unsw.edu.au/attack-data.html)
+and its terms. The capture files and annotations are not redistributed here.
+Credit A. Hamza, H. H. Gharakheili, T. A. Benson and V. Sivaraman, ACM SOSR 2019,
+[doi:10.1145/3314148.3314352](https://doi.org/10.1145/3314148.3314352).
+The [input checksum list](revision4/unsw.sha256) identifies the exact files.

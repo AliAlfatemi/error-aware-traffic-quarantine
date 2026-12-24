@@ -17,6 +17,19 @@ campaign and its immutable source lineage. The
 [`protocol registry`](protocols/README.md) classifies current and historical
 records and explains evidence-bound compatibility filenames.
 
+## Fourth revision · 1.2.0
+
+Start with the [reproduction guide](docs/REPRODUCING_1_2.md) and the
+[analysis plan](revision4/PROTOCOL.md). The follow-up code separates
+decisions observed by the cutoff from eventual generated decisions, checks
+both attack paths, matches buffering time, compares full-budget dropping
+and DRR, and validates packet prefixes on independent inputs. The longer
+Linux sensitivity verifies which provisional packets actually arrived.
+
+The original code below preserves earlier protocols and their source
+fingerprints. Use the new estimators for the revised tables. Raw live
+campaigns, packet captures and private correspondence are excluded.
+
 ## Scope
 
 The evaluated code paths cover discrete-event simulation, completed-flow data,

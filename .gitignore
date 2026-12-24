@@ -28,3 +28,16 @@ data/public/rt_iot2022/original/
 *.log
 *.out
 *.synctex.gz
+
+# Private campaign material
+inputs/
+evidence/
+*.pcap
+*.pcapng
+*.trace
+*.rx
+*.tx
+*.tar
+*.tar.gz
+*.zip
+*.bundle
